@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NexaAI | حلول الذكاء الاصطناعي</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Cairo',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#050816;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    :root{
+      --primary:#00ffe0;
+      --secondary:#00b3ff;
+      --dark:#0b1020;
+      --card:#10172d;
+      --border:rgba(0,255,224,0.15);
+    }
+
+    .container{
+      width:90%;
+      max-width:1300px;
+      margin:auto;
+    }
+
+    section{
+      padding:100px 0;
+    }
+
+    h1,h2,h3{
+      line-height:1.4;
+    }
+
+    p{
+      color:#cfcfcf;
+      line-height:2;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      z-index:999;
+      backdrop-filter:blur(14px);
+      background:rgba(5,8,22,0.75);
+      border-bottom:1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 0;
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:900;
+      color:var(--primary);
+      text-shadow:0 0 20px var(--primary);
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:#fff;
+      text-decoration:none;
+      transition:.3s;
+      font-weight:600;
+    }
+
+    .nav-links a:hover{
+      color:var(--primary);
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:'';
+      position:absolute;
+      width:600px;
+      height:600px;
+      background:rgba(0,255,224,0.12);
+      filter:blur(140px);
+      top:-200px;
+      right:-150px;
+      border-radius:50%;
+    }
+
+    .hero::after{
+      content:'';
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:rgba(0,179,255,0.12);
+      filter:blur(140px);
+      bottom:-200px;
+      left:-150px;
+      border-radius:50%;
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+      max-width:850px;
+    }
+
+    .hero h1{
+      font-size:65px;
+      font-weight:900;
+      margin-bottom:30px;
+      color:#fff;
+    }
+
+    .hero h1 span{
+      color:var(--primary);
+      text-shadow:0 0 25px var(--primary);
+    }
+
+    .hero p{
+      font-size:22px;
+      margin-bottom:40px;
+    }
+
+    .cta-btn{
+      background:linear-gradient(90deg,var(--primary),var(--secondary));
+      color:#000;
+      padding:18px 40px;
+      border:none;
+      border-radius:14px;
+      font-size:20px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.4s;
+      box-shadow:0 0 25px rgba(0,255,224,0.4);
+      text-decoration:none;
+      display:inline-block;
+    }
+
+    .cta-btn:hover{
+      transform:translateY(-5px) scale(1.03);
+      box-shadow:0 0 40px rgba(0,255,224,0.7);
+    }
+
+    /* SECTION TITLE */
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      color:#fff;
+      margin-bottom:15px;
+    }
+
+    .section-title span{
+      color:var(--primary);
+    }
+
+    /* BENEFITS */
+
+    .benefits-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .benefit-card{
+      background:var(--card);
+      padding:40px 30px;
+      border-radius:20px;
+      border:1px solid var(--border);
+      transition:.4s;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .benefit-card:hover{
+      transform:translateY(-10px);
+      border-color:var(--primary);
+      box-shadow:0 0 30px rgba(0,255,224,0.18);
+    }
+
+    .benefit-card h3{
+      color:var(--primary);
+      margin-bottom:15px;
+      font-size:24px;
+    }
+
+    /* STRATEGY */
+
+    .strategy-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .strategy-card{
+      background:linear-gradient(180deg,#0f172e,#0b1020);
+      border:1px solid rgba(0,255,224,0.15);
+      padding:35px;
+      border-radius:24px;
+      transition:.4s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .strategy-card::before{
+      content:'';
+      position:absolute;
+      width:200px;
+      height:200px;
+      background:rgba(0,255,224,0.08);
+      filter:blur(60px);
+      top:-50px;
+      left:-50px;
+    }
+
+    .strategy-card:hover{
+      transform:translateY(-10px);
+      border-color:var(--primary);
+      box-shadow:0 0 35px rgba(0,255,224,0.2);
+    }
+
+    .strategy-card h3{
+      color:var(--primary);
+      margin-bottom:20px;
+      font-size:24px;
+    }
+
+    /* TESTIMONIALS */
+
+    .testimonial-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:25px;
+    }
+
+    .testimonial-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      padding:30px;
+      border-radius:22px;
+      transition:.4s;
+    }
+
+    .testimonial-card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 0 25px rgba(0,255,224,0.15);
+    }
+
+    .testimonial-card h3{
+      color:var(--primary);
+      margin-bottom:15px;
+    }
+
+    /* CONTACT */
+
+    .contact-wrapper{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+    }
+
+    .contact-form{
+      background:var(--card);
+      padding:40px;
+      border-radius:24px;
+      border:1px solid var(--border);
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select{
+      width:100%;
+      padding:16px;
+      margin-bottom:20px;
+      border:none;
+      border-radius:12px;
+      background:#0b1020;
+      color:#fff;
+      border:1px solid rgba(255,255,255,0.05);
+      font-size:16px;
+    }
+
+    .contact-form textarea{
+      min-height:140px;
+      resize:none;
+    }
+
+    .phone-group{
+      display:flex;
+      gap:10px;
+    }
+
+    .phone-group select{
+      width:35%;
+    }
+
+    .phone-group input{
+      width:65%;
+    }
+
+    .contact-box{
+      background:linear-gradient(180deg,#10172d,#0b1020);
+      padding:40px;
+      border-radius:24px;
+      border:1px solid var(--border);
+    }
+
+    .support-list{
+      margin-top:30px;
+    }
+
+    .support-item{
+      background:#11182f;
+      padding:18px;
+      border-radius:14px;
+      margin-bottom:15px;
+      border:1px solid rgba(255,255,255,0.05);
+      transition:.3s;
+    }
+
+    .support-item:hover{
+      border-color:var(--primary);
+    }
+
+    footer{
+      padding:40px 0;
+      border-top:1px solid rgba(255,255,255,0.05);
+      text-align:center;
+      background:#050816;
+    }
+
+    footer p{
+      margin-bottom:20px;
+    }
+
+    .footer-support{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:15px;
+      margin-top:30px;
+    }
+
+    .footer-card{
+      background:#0f172e;
+      padding:18px;
+      border-radius:14px;
+      border:1px solid rgba(0,255,224,0.1);
+    }
+
+    @media(max-width:992px){
+
+      .hero h1{
+        font-size:42px;
+      }
+
+      .hero p{
+        font-size:18px;
+      }
+
+      .contact-wrapper{
+        grid-template-columns:1fr;
+      }
+
+      .nav-links{
+        display:none;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <div class="container nav-content">
+      <div class="logo">NexaAI</div>
+
+      <div class="nav-links">
+        <a href="#services">الخدمات</a>
+        <a href="#strategy">الإستراتيجية</a>
+        <a href="#clients">آراء العملاء</a>
+        <a href="#contact">التواصل</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+
+        <h1>
+          ضاعف مبيعاتك وقلل تكاليفك التشغيلية باستخدام
+          <span>أنظمة الذكاء الاصطناعي.</span>
+        </h1>
+
+        <p>
+          نقدم حلول أتمتة ذكية مخصصة للشركات الطموحة في السعودية والخليج،
+          لتحويل العمليات اليدوية المعقدة إلى أنظمة تعمل بدقة على مدار الساعة،
+          مما يضمن لك نمواً مستمراً بأقل مجهود وبدون أي تعقيد.
+        </p>
+
+        <a href="#contact" class="cta-btn">
+          احجز استشارتك المجانية الآن
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+
+  <section id="services">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>ماذا <span>ستكسب</span> عند العمل معنا؟</h2>
+      </div>
+
+      <div class="benefits-grid">
+
+        <div class="benefit-card">
+          <h3>⏳ توفير الوقت</h3>
+          <p>توفير مئات الساعات شهرياً عبر أنظمة أتمتة ذكية تعمل بدون توقف.</p>
+        </div>
+
+        <div class="benefit-card">
+          <h3>💰 خفض التكاليف</h3>
+          <p>تقليل المصاريف التشغيلية وتحسين كفاءة فريق العمل بشكل ملحوظ.</p>
+        </div>
+
+        <div class="benefit-card">
+          <h3>📈 تدفق العملاء</h3>
+          <p>أنظمة ذكية لجذب العملاء والتفاعل معهم على مدار 24/7.</p>
+        </div>
+
+        <div class="benefit-card">
+          <h3>🎯 دقة متناهية</h3>
+          <p>التخلص من الأخطاء البشرية وتحقيق أعلى درجات الدقة والكفاءة.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STRATEGY -->
+
+  <section id="strategy">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>إستراتيجية <span>UDRS+</span> المطورة</h2>
+      </div>
+
+      <div class="strategy-grid">
+
+        <div class="strategy-card">
+          <h3>النظام الذكي الخاص بنا</h3>
+
+          <p>
+            نحن لا نعتمد على الحلول التقليدية المكررة.
+            لقد قمنا بتطوير أنظمة أتمتة مخصصة تعمل في خلفية شركتك
+            لتوليد العملاء بشكل آلي بالكامل،
+            مما يمنحك ميزة تنافسية لا يمكن تقليدها.
+          </p>
+        </div>
+
+        <div class="strategy-card">
+          <h3>التشغيل الكامل بأيدي خبراء</h3>
+
+          <p>
+            وقتك ثمين جداً.
+            فريقنا يتولى كل شيء من البداية للنهاية:
+            التصميم، البرمجة، والربط.
+            أنت فقط تراقب الأرباح وتدير عملك بينما يعمل نظامك بدلاً منك.
+          </p>
+        </div>
+
+        <div class="strategy-card">
+          <h3>شراكة مبنية على النتائج</h3>
+
+          <p>
+            نحن نتحمل المسؤولية كاملة عن نجاح المشروع.
+            لا نبيع وعوداً،
+            بل نقدم ضماناً حقيقياً يحمي استثمارك بالكامل،
+            مما يجعل العمل معنا آمناً بنسبة 100%.
+          </p>
+        </div>
+
+        <div class="strategy-card">
+          <h3>التحول الرقمي الفوري</h3>
+
+          <p>
+            في عالم الأعمال، البطء يعني الخسارة.
+            بفضل بنيتنا التحتية المتقدمة،
+            نقوم بتفعيل أنظمة الأتمتة الخاصة بك في وقت قياسي
+            دون التأثير على سير عملك الحالي،
+            لترى النتائج فوراً.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TESTIMONIALS -->
+
+  <section id="clients">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>آراء <span>عملائنا</span></h2>
+      </div>
+
+      <div class="testimonial-grid">
+
+        <div class="testimonial-card">
+          <h3>خالد الدوسري 🇸🇦</h3>
+          <p>
+            خلال أقل من شهر، تضاعف عدد العملاء المحتملين لدينا بشكل واضح،
+            والنتائج تجاوزت توقعاتنا بالكامل.
+          </p>
+        </div>
+
+        <div class="testimonial-card">
+          <h3>فاطمة المزروعي 🇦🇪</h3>
+          <p>
+            احترافية عالية وأنظمة ذكية وفرت علينا ساعات طويلة من العمل اليومي.
+          </p>
+        </div>
+
+        <div class="testimonial-card">
+          <h3>م. أحمد الجاسم 🇰🇼</h3>
+          <p>
+            أفضل قرار استثماري قمنا به هذا العام،
+            الأتمتة غيرت طريقة عمل الشركة بالكامل.
+          </p>
+        </div>
+
+        <div class="testimonial-card">
+          <h3>سارة القحطاني 🇸🇦</h3>
+          <p>
+            فريق NexaAI كان سريعاً جداً في التنفيذ،
+            والدعم الفني احترافي على أعلى مستوى.
+          </p>
+        </div>
+
+        <div class="testimonial-card">
+          <h3>طارق العبيد 🇴🇲</h3>
+          <p>
+            الأنظمة تعمل بدقة مذهلة،
+            وتمكنا من تقليل التكاليف التشغيلية بشكل ملحوظ.
+          </p>
+        </div>
+
+        <div class="testimonial-card">
+          <h3>عبد الله الشمري 🇸🇦</h3>
+          <p>
+            النتائج كانت فورية تقريباً،
+            والأنظمة ساعدتنا في تنظيم العمليات وزيادة الأرباح.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+
+    <div class="container">
+
+      <div class="section-title">
+        <h2>تواصل مع <span>NexaAI</span></h2>
+      </div>
+
+      <div class="contact-wrapper">
+
+        <!-- FORM -->
+
+        <div class="contact-form">
+
+          <form action="https://formspree.io/f/xrbqynae" method="POST">
+
+            <input type="text" name="name" placeholder="الاسم الكامل" required>
+
+            <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+
+            <div class="phone-group">
+
+              <select name="country_code">
+
+                <option>🇸🇦 +966</option>
+                <option>🇦🇪 +971</option>
+                <option>🇰🇼 +965</option>
+                <option>🇶🇦 +974</option>
+                <option>🇴🇲 +968</option>
+                <option>🇧🇭 +973</option>
+                <option>🇹🇷 +90</option>
+
+              </select>
+
+              <input type="tel" name="phone" placeholder="رقم الهاتف" required>
+
+            </div>
+
+            <textarea name="message" placeholder="اكتب تفاصيل مشروعك هنا..." required></textarea>
+
+            <button class="cta-btn" type="submit">
+              إرسال الطلب الآن
+            </button>
+
+          </form>
+
+        </div>
+
+        <!-- CONTACT INFO -->
+
+        <div class="contact-box">
+
+          <h2 style="margin-bottom:20px;color:var(--primary)">
+            شبكة الدعم الدولية
+          </h2>
+
+          <p>
+            فريق NexaAI متواجد لخدمتك في مختلف أنحاء الخليج وتركيا
+            لتقديم الدعم والاستشارات بشكل سريع واحترافي.
+          </p>
+
+          <div class="support-list">
+
+            <div class="support-item">
+              🇸🇦 المملكة العربية السعودية: 00 000 50 966+
+            </div>
+
+            <div class="support-item">
+              🇦🇪 الإمارات العربية المتحدة: 00 000 50 971+
+            </div>
+
+            <div class="support-item">
+              🇰🇼 دولة الكويت: 0000 50 965+
+            </div>
+
+            <div class="support-item">
+              🇶🇦 دولة قطر: 0000 50 974+
+            </div>
+
+            <div class="support-item">
+              🇴🇲 سلطنة عمان: 0000 90 968+
+            </div>
+
+            <div class="support-item">
+              🇧🇭 مملكة البحرين: 0000 30 973+
+            </div>
+
+            <div class="support-item">
+              🇹🇷 جمهورية تركيا: 00 000 530 90+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container">
+
+      <div class="logo">NexaAI</div>
+
+      <p>
+        حلول أتمتة ذكية مدعومة بالذكاء الاصطناعي للشركات الطموحة في الخليج.
+      </p>
+
+      <div class="footer-support">
+
+        <div class="footer-card">🇸🇦 +966 50 000 00</div>
+        <div class="footer-card">🇦🇪 +971 50 000 00</div>
+        <div class="footer-card">🇰🇼 +965 50 0000</div>
+        <div class="footer-card">🇶🇦 +974 50 0000</div>
+        <div class="footer-card">🇴🇲 +968 90 0000</div>
+        <div class="footer-card">🇧🇭 +973 30 0000</div>
+        <div class="footer-card">🇹🇷 +90 530 000 00</div>
+
+      </div>
+
+      <p style="margin-top:35px">
+        © 2026 NexaAI - جميع الحقوق محفوظة
+      </p>
+
+    </div>
+
+  </footer>
+
+</body>
+</html>
